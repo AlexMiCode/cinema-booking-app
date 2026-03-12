@@ -1,44 +1,201 @@
-# cinema-booking-api
+# Cinema Booking API
 
-This project was created using the [Ktor Project Generator](https://start.ktor.io).
+Simple REST API server for managing cinema seat bookings built with **Ktor** and **Kotlin**.
 
-Here are some useful links to get you started:
+The application implements a minimal backend service that allows creating, reading, updating, and deleting booking records.  
+All data is stored **in memory** and IDs are generated automatically.
 
-- [Ktor Documentation](https://ktor.io/docs/home.html)
-- [Ktor GitHub page](https://github.com/ktorio/ktor)
-- The [Ktor Slack chat](https://app.slack.com/client/T09229ZC6/C0A974TJ9). You'll need to [request an invite](https://surveys.jetbrains.com/s3/kotlin-slack-sign-up) to join.
+This project was created as a learning example of building a REST API using Ktor.
 
-## Features
+---
 
-Here's a list of features included in this project:
+# Technologies
 
-| Name                                                                   | Description                                                                        |
-| ------------------------------------------------------------------------|------------------------------------------------------------------------------------ |
-| [Request Validation](https://start.ktor.io/p/request-validation)       | Adds validation for incoming requests                                              |
-| [Routing](https://start.ktor.io/p/routing)                             | Provides a structured routing DSL                                                  |
-| [Status Pages](https://start.ktor.io/p/status-pages)                   | Provides exception handling for routes                                             |
-| [Call Logging](https://start.ktor.io/p/call-logging)                   | Logs client requests                                                               |
-| [Content Negotiation](https://start.ktor.io/p/content-negotiation)     | Provides automatic content conversion according to Content-Type and Accept headers |
-| [kotlinx.serialization](https://start.ktor.io/p/kotlinx-serialization) | Handles JSON serialization using kotlinx.serialization library                     |
+The project uses the following technologies:
 
-## Building & Running
+- Kotlin
+- Ktor
+- Gradle
+- kotlinx.serialization (JSON)
 
-To build or run the project, use one of the following tasks:
+Ktor plugins used in the project:
 
-| Task                                    | Description                                                          |
-| -----------------------------------------|---------------------------------------------------------------------- |
-| `./gradlew test`                        | Run the tests                                                        |
-| `./gradlew build`                       | Build everything                                                     |
-| `./gradlew buildFatJar`                 | Build an executable JAR of the server with all dependencies included |
-| `./gradlew buildImage`                  | Build the docker image to use with the fat JAR                       |
-| `./gradlew publishImageToLocalRegistry` | Publish the docker image locally                                     |
-| `./gradlew run`                         | Run the server                                                       |
-| `./gradlew runDocker`                   | Run using the local docker image                                     |
+- **ContentNegotiation** – JSON serialization and deserialization
+- **CallLogging** – HTTP request logging
+- **StatusPages** – error handling
+- **Routing** – API route definitions
 
-If the server starts successfully, you'll see the following output:
+---
+
+# Data Model
+
+Booking entity contains the following fields:
+
+| Field | Type | Description |
+|------|------|-------------|
+| id | Int | Unique booking ID |
+| movieTitle | String | Movie name |
+| seatNumber | Int | Seat number |
+| customerEmail | String | Customer email |
+
+---
+
+# Project Structure
 
 ```
-2024-12-04 14:32:45.584 [main] INFO  Application - Application started in 0.303 seconds.
-2024-12-04 14:32:45.682 [main] INFO  Application - Responding at http://0.0.0.0:8080
+src/main/kotlin
+│
+├── Application.kt
+│
+├── models
+│    └── Booking.kt
+│
+├── repository
+│    └── BookingRepository.kt
+│
+└── routes
+     └── BookingRoutes.kt
 ```
 
+---
+
+# Running the Server
+
+## Requirements
+
+- JDK 17+
+- Gradle (or use Gradle Wrapper)
+
+## Run the server
+
+From the project root directory run:
+
+```bash
+./gradlew run
+```
+
+or on Windows:
+
+```bash
+gradlew.bat run
+```
+
+If the server starts successfully you should see:
+
+```
+Application started.
+Responding at http://0.0.0.0:8080
+```
+
+Server will be available at:
+
+```
+http://localhost:8080
+```
+
+---
+
+# Testing the API
+
+You can test the API using:
+
+- Postman
+- curl
+- IntelliJ HTTP Client
+- browser (for GET requests)
+
+---
+
+# API Endpoints
+
+## Create booking
+
+```
+POST /bookings
+```
+
+Request body:
+
+```json
+{
+  "id": 0,
+  "movieTitle": "Dune",
+  "seatNumber": 5,
+  "customerEmail": "user@mail.com"
+}
+```
+
+Response:
+
+```
+201 Created
+```
+
+---
+
+## Get all bookings
+
+```
+GET /bookings
+```
+
+Returns a list of all bookings.
+
+---
+
+## Get booking by ID
+
+```
+GET /bookings/{id}
+```
+
+Example:
+
+```
+GET /bookings/1
+```
+
+---
+
+## Update booking
+
+```
+PUT /bookings/{id}
+```
+
+Example:
+
+```
+PUT /bookings/1
+```
+
+Request body:
+
+```json
+{
+  "id": 1,
+  "movieTitle": "Dune Part Two",
+  "seatNumber": 7,
+  "customerEmail": "user@mail.com"
+}
+```
+
+---
+
+## Delete booking
+
+```
+DELETE /bookings/{id}
+```
+
+Example:
+
+```
+DELETE /bookings/1
+```
+
+Response:
+
+```
+204 No Content
+```
